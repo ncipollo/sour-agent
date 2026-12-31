@@ -27,11 +27,22 @@ Then:
 ```sh
 sour setup
 sour image build --file image.toml
+sour doctor --image sour-golden-agent
 sour run --image sour-golden-agent --policy policy.toml
 ```
 
-No credentials are included. Sign in to `gh` and `claude` inside the VM, or add `[[inject]]` rules
-to your own policy (`sour info secrets`).
+## Signing in
+
+No credentials are included, and each run's VM is deleted when it shuts down. To keep a `gh` or
+`claude` sign-in, save the run to a second image, then shut the VM down from inside:
+
+```sh
+sour run --image sour-golden-agent --policy policy.toml --save-as sour-agent-signed-in
+```
+
+Run that image from then on. Everything in the VM is saved, and anything running there can read the
+credentials. To keep keys on the host instead, add `[[inject]]` rules to your own policy
+(`sour info secrets`). Git over SSH does not work, so use HTTPS.
 
 ## Check the deny test
 
