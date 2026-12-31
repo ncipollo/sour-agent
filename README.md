@@ -3,8 +3,11 @@
 Base [sour](https://github.com/ncipollo/sour) configuration for running agents in a macOS VM.
 
 - **Image** (`image.toml`): macOS 27 with Homebrew, `gh` and Claude Code.
-- **Policy** (`policy.toml`): a broad list of developer hosts, with Amazon denied as a test.
-  `sour` has no "allow all", so anything not listed is refused.
+- **Policy** (`policy.toml`): every host name on ports 80 and 443, with Amazon denied as a test.
+
+**Requires a `sour` release with `host = "*"`**
+([sour#81](https://github.com/ncipollo/sour/pull/81)). Older versions reject the policy. With open
+access, anything the VM can read can be sent to any host that is not denied.
 
 ## Use it
 
