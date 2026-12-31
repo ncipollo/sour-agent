@@ -1,0 +1,107 @@
+# What a running VM may reach.
+#
+# sour has no "allow all": anything not listed here is denied. This is a broad
+# list of developer hosts. To find what else was refused:
+#   sour logs summary --outcome denied
+version = 1
+
+# GitHub
+
+[[allow]]
+host = "github.com"
+
+[[allow]]
+host = "*.github.com"
+
+[[allow]]
+host = "*.githubusercontent.com"
+
+[[allow]]
+host = "ghcr.io"
+
+# Claude
+
+[[allow]]
+host = "anthropic.com"
+
+[[allow]]
+host = "*.anthropic.com"
+
+[[allow]]
+host = "claude.ai"
+
+[[allow]]
+host = "*.claude.ai"
+
+[[allow]]
+host = "claude.com"
+
+[[allow]]
+host = "*.claude.com"
+
+# Homebrew
+
+[[allow]]
+host = "brew.sh"
+
+[[allow]]
+host = "*.brew.sh"
+
+# Package registries
+
+[[allow]]
+host = "registry.npmjs.org"
+
+[[allow]]
+host = "pypi.org"
+
+[[allow]]
+host = "files.pythonhosted.org"
+
+[[allow]]
+host = "crates.io"
+
+[[allow]]
+host = "*.crates.io"
+
+[[allow]]
+host = "*.rust-lang.org"
+
+[[allow]]
+host = "proxy.golang.org"
+
+[[allow]]
+host = "sum.golang.org"
+
+[[allow]]
+host = "rubygems.org"
+
+# Search and docs
+
+[[allow]]
+host = "google.com"
+
+[[allow]]
+host = "*.google.com"
+
+[[allow]]
+host = "stackoverflow.com"
+
+[[allow]]
+host = "*.wikipedia.org"
+
+# Amazon: allowed here so that the deny rules below are what blocks it
+
+[[allow]]
+host = "amazon.com"
+
+[[allow]]
+host = "*.amazon.com"
+
+# Test of deny rules: a deny always beats an allow, on every port.
+
+[[deny]]
+host = "amazon.com"
+
+[[deny]]
+host = "*.amazon.com"

@@ -1,0 +1,20 @@
+version = 1
+name = "sour-golden-agent"
+flavor = "base"
+os = "golden-gate" # macOS 27
+
+# Homebrew is already in the upstream base image.
+packages = ["gh", "claude-code"]
+
+# The rules below apply only while building.
+[[allow]]
+host = "formulae.brew.sh"
+
+[[allow]]
+host = "ghcr.io"
+
+[[allow]]
+host = "pkg-containers.githubusercontent.com"
+
+[[allow]]
+host = "downloads.claude.ai"
