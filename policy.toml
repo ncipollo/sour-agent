@@ -15,3 +15,26 @@ host = "amazon.com"
 
 [[deny]]
 host = "*.amazon.com"
+
+# GitHub sign-in. The proxy adds your host's `gh auth token` to requests, so the VM never holds it.
+
+[[allow]]
+host = "github.com"
+
+[[allow]]
+host = "api.github.com"
+
+[[inject]]
+host = "api.github.com"
+header = "Authorization"
+value = "Bearer ${{cmd:gh auth token}}"
+
+# Git over HTTPS takes Basic auth.
+[[inject]]
+host = "github.com"
+header = "Authorization"
+value = "Basic ${{cmd:printf 'x-access-token:%s' \"$(gh auth token)\" | base64}}"
+
+# `gh` will not start without a token. The proxy replaces this one.
+[env]
+GH_TOKEN = "placeholder"

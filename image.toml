@@ -4,7 +4,8 @@ flavor = "base"
 os = "golden-gate" # macOS 27
 
 # Homebrew is already in the upstream base image.
-packages = ["gh", "claude-code"]
+packages = ["gh", "claude-code", "rustup"] # the base image has node and pnpm
+scripts = ["scripts/setup.sh"]
 
 # The rules below apply only while building.
 [[allow]]
@@ -18,3 +19,22 @@ host = "pkg-containers.githubusercontent.com"
 
 [[allow]]
 host = "downloads.claude.ai"
+
+# slop-shop and the Rust tools
+[[allow]]
+host = "github.com"
+
+# pi
+[[allow]]
+host = "registry.npmjs.org"
+
+# Rust toolchain
+[[allow]]
+host = "static.rust-lang.org"
+
+# Crates
+[[allow]]
+host = "index.crates.io"
+
+[[allow]]
+host = "static.crates.io"
